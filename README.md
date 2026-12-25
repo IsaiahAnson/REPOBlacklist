@@ -146,6 +146,10 @@ Thunderstore Mod Manager: open the [live release](https://thunderstore.io/c/repo
 dotnet build -c Release
 ```
 
+NuGet restores BepInEx packages and UnityEngine.Modules from the BepInEx feed. `NuGet.Config` lists the allowed sources for each dependency. Builds use the versions and hashes in `packages.lock.json`.
+
+For an intentional update, edit the package version in `REPOBlacklist.csproj`, run `dotnet restore --force-evaluate -p:RestoreLockedMode=false`, and review the lockfile diff before committing both files.
+
 **Output**
 
 - `bin/Release/netstandard2.1/REPOBlacklist.dll` — the plugin binary. Its version comes from `version_number` in `manifest.json`.
